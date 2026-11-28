@@ -36,7 +36,7 @@ try {
 
   // Validate the starter graph and persist the edited workflow in browser storage.
   await page.getByRole("button", { name: /Validate/ }).click();
-  await page.getByText("Workflow is valid").waitFor();
+  await page.locator(".validation-panel").getByText("Workflow is valid").waitFor();
   await page.getByRole("button", { name: "Save" }).click();
   await page.locator(".saved-state").filter({ hasText: "Saved locally" }).waitFor();
 
